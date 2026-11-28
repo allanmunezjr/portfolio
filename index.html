@@ -1209,7 +1209,7 @@ tst.innerHTML = realT.map(t => `<blockquote><p>${esc(t.quote)}</p><footer><span 
 const mailto = (subj, body='') => `mailto:${SITE.email}?subject=${encodeURIComponent(subj)}${body?'&body='+encodeURIComponent(body):''}`;
 const vr = $('#viewResume');
 if (vr) vr.addEventListener('click', () => {
-  iM.innerHTML = `<div class="mx"><p class="lbl">Resume · Allan Muñez Jr.</p>${closeBtn}</div>
+  iM.innerHTML = `<div class="mx"><p class="lbl">Resume · Allan Muñez Jr.</p><div style="display:flex;gap:8px;align-items:center"><a class="btn" style="min-height:44px;padding:0 16px" href="${esc(SITE.resumeUrl)}" download="Allan-Munez-Jr-Resume.pdf">Download PDF</a>${closeBtn}</div></div>
    <div class="mbody resume-pages">${(SITE.resumePages||[]).map((src,i)=>`<img src="${esc(src)}" alt="Resume page ${i+1}">`).join('')}</div>`;
   openDlg(iM);
 });
