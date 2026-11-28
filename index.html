@@ -530,7 +530,6 @@ footer.site{background:var(--ink);color:#B5C0CF;padding:56px 0 28px}
    <div class="ctas">
     <a class="btn" href="#portfolio">View My Work <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="btn ghost cal" href="https://calendly.com/allan-munezjr28" target="_blank" rel="noopener">Schedule a call</a>
-    <a class="txt resume-link" href="#contact">View Resume →</a>
    </div>
   </div>
   <div class="hero-pic">
@@ -1217,7 +1216,7 @@ if (vr) vr.addEventListener('click', () => {
    <div class="mbody resume-pages">${(SITE.resumePages||[]).map((src,i)=>`<img src="${esc(src)}" alt="Resume page ${i+1}">`).join('')}</div>`;
   openDlg(iM);
 });
-$('.resume-link').addEventListener('click', e => { e.preventDefault(); vr && vr.click(); });
+
 
 /* Contact */
 $('#contactList').innerHTML = [
