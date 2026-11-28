@@ -12,6 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Calendly link widget -->
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 <style>
 /*
 VOICE: confident, editorial, corporate. The same brand as the current site, with more depth.
@@ -432,9 +435,9 @@ dialog::backdrop{background:rgba(14,17,22,.78);backdrop-filter:blur(3px)}
 /* CONTACT */
 .contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:end}
 .contact h2{font-size:clamp(36px,5vw,60px);max-width:14ch}
-.cta3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;max-width:560px}
+.cta3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px;max-width:520px}
 .cta3 .btn{justify-content:center;padding:0 14px;white-space:nowrap}
-@media(max-width:420px){.cta3{grid-template-columns:1fr}}
+@media(max-width:360px){.cta3{grid-template-columns:1fr}}
 .cl{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
 .cl li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
 .cl span{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
@@ -526,7 +529,7 @@ footer.site{background:var(--ink);color:#B5C0CF;padding:56px 0 28px}
    <div class="who"><span class="dot"></span><span><b>Available now</b> · Roles and clients on AU, UK and US hours</span></div>
    <div class="ctas">
     <a class="btn" href="#portfolio">View My Work <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="btn ghost" href="#contact">Let's Connect</a>
+    <a class="btn ghost cal" href="https://calendly.com/allan-munezjr28" target="_blank" rel="noopener">Schedule a call</a>
     <a class="txt resume-link" href="#contact">View Resume →</a>
    </div>
   </div>
@@ -738,7 +741,7 @@ footer.site{background:var(--ink);color:#B5C0CF;padding:56px 0 28px}
    <p class="lbl">Let's connect</p>
    <h2 id="ct-h">Let's create something meaningful and get it done.</h2>
    <p class="lead" style="margin-top:20px">Whether you need marketing support, creative execution, content production or operational help, I'd like to hear what you're working on. Open to Marketing Manager, Social Media Strategist and Operations Support roles, remote or Cebu-based, on Australian, UK or US hours.</p>
-   <div class="cta3"><a class="btn" id="ctaMail" href="#">Email me</a><a class="btn ghost" id="ctaLi" href="#" target="_blank" rel="noopener">LinkedIn</a><button class="btn ghost" type="button" id="viewResume">View Resume</button></div>
+   <div class="cta3"><a class="btn cal" id="ctaCal" href="https://calendly.com/allan-munezjr28" target="_blank" rel="noopener">Schedule a call</a><a class="btn ghost" id="ctaMail" href="#">Email me</a><a class="btn ghost" id="ctaLi" href="#" target="_blank" rel="noopener">LinkedIn</a><button class="btn ghost" type="button" id="viewResume">View Resume</button></div>
   </div>
   <div class="rv"><ul class="cl" id="contactList" style="margin-top:0"></ul></div>
  </div>
@@ -781,6 +784,7 @@ const SITE = {
   linkedinLabel: "allan-muñez-jr-b376721b2",
   // Put your resume PDF in /assets and set its path here, e.g. "assets/Allan-Munez-Jr-Resume.pdf".
   // While empty, the button becomes "Request my resume" (opens an email to you).
+  calendly: "https://calendly.com/allan-munezjr28",
   resumeUrl: "assets/Allan-Munez-Jr-Resume.pdf",
   // Page images shown by "View Resume" (re-export these if you update the PDF).
   resumePages: ["assets/resume/page-1.jpg","assets/resume/page-2.jpg"],
@@ -1226,6 +1230,14 @@ $('#contactList').innerHTML = [
 $('#ctaMail').href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Enquiry from your portfolio');
 $('#ctaLi').href = SITE.linkedin;
 $('#fsocial').innerHTML = SITE.socials.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('');
+/* Calendly popup (falls back to opening Calendly in a new tab if the widget can't load) */
+$$('.cal').forEach(a => {
+  a.href = SITE.calendly;
+  a.addEventListener('click', e => {
+    if (window.Calendly && typeof Calendly.initPopupWidget === 'function') { e.preventDefault(); Calendly.initPopupWidget({ url: SITE.calendly }); }
+  });
+});
+
 /* Nav: sticky shadow, active section, mobile menu, back to top */
 const nav = $('#nav'), burger = $('#burger'), totop = $('#totop');
 burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o?'Close menu':'Open menu'); });
