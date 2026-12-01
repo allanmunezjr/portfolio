@@ -179,6 +179,9 @@ em.f{font-style:normal;font-weight:inherit;color:var(--forest)}
 .proj{grid-column:span 2;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .3s,box-shadow .3s;text-align:left;padding:0}
 .proj.wide{grid-column:span 3}
 .proj.full{grid-column:1/-1;flex-direction:row}
+.proj.gd{grid-column:1/-1}
+.proj.gd .pv{aspect-ratio:auto}
+.proj.gd .pv.strip img{aspect-ratio:4/5;height:auto}
 .proj.full .pv{flex:0 0 38%;aspect-ratio:auto;min-height:220px}
 .proj.full .pb{justify-content:center}
 .proj:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(19,34,56,.45)}
@@ -213,7 +216,7 @@ dialog::backdrop{background:rgba(14,17,22,.78);backdrop-filter:blur(3px)}
 .mbody h2{font-size:clamp(28px,3.6vw,42px);max-width:none;margin-bottom:14px}
 .cs{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:36px;margin-top:28px}
 .cs section{margin-bottom:26px}
-.cs h4{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--forest);margin:0 0 8px}
+.mbody h4,.cs h4{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--forest);margin:0 0 8px}
 .cs p,.cs li{font-size:16px;margin:0}
 .cs ul{margin:0;padding-left:18px}
 .cs li{margin-bottom:6px}
@@ -833,7 +836,7 @@ const SERVICES = [
     tools:["Mercury Nexus","Salestrekker","MYOB"], img:"assets/email/smsf-loans-1.jpg", pos:"top" }
 ];
 
-const CATEGORIES = ["All Projects","Video Editing","Social Media","Marketing","Creative","Operations"];
+const CATEGORIES = ["All Projects","Graphic Design","Video Editing","Social Media","Marketing","Creative","Operations"];
 
 const PROJECTS = [
   { id:"meta-ads", title:"Meta ad creatives for a lending brand", cats:["Video Editing","Marketing","Creative"], label:"Meta Ads",
@@ -853,6 +856,14 @@ const PROJECTS = [
     process:["Trim dead air while keeping every statement complete","Smooth transitions with no ghosting on the face and no punch-in zooms","Enhance voice to Reels level without distortion; colour left as shot","Bold white subtitles with minimal shadow, Australian spelling","Keep speaker and subtitles inside the Meta Reels safe zone","Stitch in news-reel clips at the client's timestamps when the story needs it"],
     results:`${SITE.reportPeriod}: 114.5K views across 28 posts on TikTok, Facebook and Instagram. Best single posts: 10.68K TikTok views with 181 shares, and 8.08K Facebook video views. Every Facebook reel in the report cleared 5K views.`,
     videos:["organic-2","organic-9","organic-1","organic-3","organic-7","organic-8","organic-14"] },
+  { id:"week-review", title:"Week in Review: deals carousel", cats:["Graphic Design","Social Media","Creative"], label:"Graphic Design", gd:true,
+    preview:{ type:"strip", imgs:["assets/graphics/week-review-1.jpg","assets/graphics/week-review-2.jpg","assets/graphics/week-review-3.jpg","assets/graphics/week-review-4.jpg","assets/graphics/week-review-5.jpg"] },
+    summary:"A five-slide Instagram carousel that turns a mortgage broker's week of approvals into a swipeable recap: one deal per slide, a location tag and a one-line outcome.",
+    role:"Graphic designer", tools:["Canva"], deliverables:"5-slide Instagram carousel (4:5)",
+    overview:"A Week in Review carousel for an Australian mortgage broker. The cover leads with the week's headline number, each following slide covers one approved deal, and the last slide points to what's still in the pipeline.",
+    objective:"Show real deal flow and credibility in a format people swipe through, without exposing any client details.",
+    process:["Cover slide leads with one number: 3 approvals this week","One deal per slide: loan amount, deal type, a one-line outcome and a state tag","One consistent template: dusk property photography, serif headlines, a teal accent rule","Client details kept out; only amount, deal type and state are shown","Closing slide points to the pipeline so followers keep watching"],
+    results:null, images:["assets/graphics/week-review-1.jpg","assets/graphics/week-review-2.jpg","assets/graphics/week-review-3.jpg","assets/graphics/week-review-4.jpg","assets/graphics/week-review-5.jpg"] },
   { id:"caption-system", title:"Platform-native caption system", cats:["Social Media","Marketing","Creative"], label:"Copywriting",
     preview:{ type:"text", text:"1 → 4", sub:"one brief, four native captions" },
     summary:"One video brief becomes four captions written to each platform's rules: Instagram/Facebook, TikTok, LinkedIn and Threads.",
@@ -1062,7 +1073,7 @@ function preview(p){
   if (v.type==='text') return `<div class="pv" style="display:flex;flex-direction:column;justify-content:center;padding:28px;background:var(--forest)"><span style="font:600 clamp(56px,6vw,80px)/1 var(--serif);color:#fff">${esc(v.text)}</span><span style="font:500 13px var(--mono);color:#DCE7F3;letter-spacing:.06em;text-transform:uppercase;margin-top:10px">${esc(v.sub)}</span><span class="badge">${esc(p.label)}</span></div>`;
   return `<div class="pv ${v.top?'top':''}"><img src="${esc(v.img)}" alt="" loading="lazy"><span class="badge">${esc(p.label)}</span></div>`;
 }
-$('#projects').innerHTML = PROJECTS.map(p => `<button class="proj ${p.wide?'wide':''} ${p.full?'full':''}" data-id="${esc(p.id)}" data-cats="${esc(p.cats.join('|'))}" aria-label="Open project: ${esc(p.title)}">
+$('#projects').innerHTML = PROJECTS.map(p => `<button class="proj ${p.wide?'wide':''} ${p.full?'full':''} ${p.gd?'gd':''}" data-id="${esc(p.id)}" data-cats="${esc(p.cats.join('|'))}" aria-label="Open project: ${esc(p.title)}">
   ${preview(p)}<div class="pb"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="meta"><span>${esc(p.role)}</span><b>View details →</b></div></div></button>`).join('');
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -1088,7 +1099,7 @@ function openProject(id){
   const gal = p.videos ? `<section><h4>Watch</h4><div class="gal">${p.videos.map(v=>`<button data-v="${esc(v)}" aria-label="Play video"><img src="assets/posters/${esc(v)}.jpg" alt="" loading="lazy"></button>`).join('')}</div></section>`
     : p.images ? `<section><h4>Gallery</h4><div class="gal">${p.images.map(s=>`<img src="${esc(s)}" alt="" data-img="${esc(s)}" loading="lazy">`).join('')}</div></section>` : '';
   pM.innerHTML = `<div class="mx"><p class="lbl">${esc(p.label)}</p>${closeBtn}</div><div class="mbody">
-   <h2 id="pmTitle">${esc(p.title)}</h2><p class="lead" style="margin:0">${esc(p.summary)}</p>
+   <h2 id="pmTitle">${esc(p.title)}</h2><p class="lead" style="margin:0">${esc(p.summary)}</p>${p.gd ? `<div style="margin-top:20px">${gal}</div>` : ''}
    <div class="cs"><div>
     <section><h4>Project overview</h4><p>${esc(p.overview)}</p></section>
     <section><h4>Objective</h4><p>${esc(p.objective)}</p></section>
@@ -1101,7 +1112,7 @@ function openProject(id){
     <dt>Deliverables</dt><dd>${esc(p.deliverables)}</dd>
     <dt>Tools used</dt><dd>${p.tools.map(esc).join(', ')}</dd>
     <dt>Category</dt><dd>${p.cats.map(esc).join(' · ')}</dd>
-   </dl></aside></div>${gal}</div>`;
+   </dl></aside></div>${p.gd ? '' : gal}</div>`;
   openDlg(pM);
 }
 pM.addEventListener('click', e => {
