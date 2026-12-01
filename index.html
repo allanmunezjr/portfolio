@@ -240,6 +240,7 @@ dialog::backdrop{background:rgba(14,17,22,.78);backdrop-filter:blur(3px)}
 .vcap b{color:#fff;display:block;font-size:15px;margin-bottom:2px}
 .imodal{max-width:min(1100px,96vw);background:var(--paper)}
 .imodal img{margin:0 auto;max-height:80vh;width:auto}
+.imodal img.tall{max-height:none;width:100%;max-width:720px}
 .imodal .resume-pages{display:grid;gap:16px;background:var(--paper-dim)}
 .imodal .resume-pages img{max-height:none;width:100%;max-width:820px;box-shadow:0 10px 30px -18px rgba(19,34,56,.5)}
 .imodal .mbody{text-align:center}
@@ -476,6 +477,7 @@ footer.site{background:var(--ink);color:#B5C0CF;padding:56px 0 28px}
 .chips span,.svc-tools span,.pv .badge,.vc .dur,.mail span,.xp-when .ind{border-radius:999px}
 .mono-badge{border-radius:var(--r-sm)}
 .hl,.ind-grid,.craft,.totals,.ledger,.svc,.portrait,.proj,.tg,.an button,.bento>div,.tst blockquote,.certs button,.flow-detail,.strengths div,.mail,.vc,.svc-art,.ba .box,.cs aside,dialog{border-radius:var(--r);overflow:hidden}
+dialog{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .proj,.tg,.an button,.bento>div,.tst blockquote,.certs button,.flow-detail,.strengths div,.ledger,.hl,.ind-grid{border-color:#E4E8EE;box-shadow:var(--shadow)}
 .portrait{border-radius:22px}
 .ind-grid,.hl{background:#E4E8EE}
@@ -1134,6 +1136,9 @@ function openVideo(id){
 }
 function openImage(src, cap){
   iM.innerHTML = `<div class="mx"><p class="lbl">${esc(cap||'Preview')}</p>${closeBtn}</div><div class="mbody"><img src="${esc(src)}" alt="${esc(cap)}"></div>`;
+  const im = $('img', iM);
+  const fit = () => { if (im.naturalHeight > im.naturalWidth * 1.6) im.classList.add('tall'); };
+  if (im.complete) fit(); else im.addEventListener('load', fit);
   openDlg(iM);
 }
 
