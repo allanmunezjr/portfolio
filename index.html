@@ -400,7 +400,7 @@ dialog::backdrop{background:rgba(14,17,22,.78);backdrop-filter:blur(3px)}
 @media(max-width:520px){.bento{grid-template-columns:1fr}.bento .b2{grid-column:auto}.bento .tall{grid-row:auto}}
 
 /* TESTIMONIALS */
-.tst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.tst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
 .tst blockquote{margin:0;background:var(--white);border:1px solid var(--line);padding:clamp(24px,3vw,36px);border-radius:var(--r);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .tst blockquote p{margin:0;font:500 clamp(17px,1.6vw,19px)/1.6 var(--serif);color:var(--ink)}
 .tst blockquote{justify-content:flex-start}
@@ -1007,6 +1007,7 @@ const INDUSTRIES = [
 ];
 
 const TESTIMONIALS = [
+  { quote:"I had the honor of working with Lanz, who was one of the very first employees to join our new team. Watching his professional growth and development within the company has been rewarding. Lanz is a fast learner, dedicated, passionate, and consistently willing to go above and beyond to get the job done. One of the qualities I admire most about him is his willingness to learn, embrace new challenges, and remain receptive to coaching and feedback. His commitment to continuous improvement speaks volumes about his character and work ethic. I am proud of how far he has come and grateful to have been a part of his professional journey. I am confident that Lanz will be a valuable asset to any organization fortunate enough to have him on their team. I wish him nothing but continued growth and success in his future adventures.", name:"Nory Steinbring", role:"Senior Manager, IDR", company:"" },
   { quote:"Allan is a talented Marketing Manager with a strong mix of creativity and strategy. He consistently develops engaging campaigns, stays on top of industry trends, and ensures marketing efforts support business objectives. His leadership, communication, and attention to detail contribute greatly to the success of the team.", name:"Caroline Remorosa", role:"Client Account Manager", company:"Susan Batterton Team" },
   { quote:"Allan is reliable, hardworking, and always willing to help. He brings a positive attitude to the team, communicates well, and consistently delivers quality work. His professionalism and dedication make him a pleasure to work with.", name:"Christian Joe Casas", role:"Senior Loan Processor", company:"Babo Finance" },
   { quote:"I've had a good experience working with Allan. He's professional, approachable, and easy to coordinate with. I appreciate his dedication, attention to detail, and willingness to understand the requirements to ensure everything is handled properly. He's also responsive and takes ownership of his work, which makes the overall experience smooth and hassle-free. I would definitely recommend Allan to anyone looking for someone reliable, committed, and passionate about what he does. Keep up the great work, Allan!", name:"Patrick deOcampo", role:"Associate Director, Customer Experience", company:"Emapta Global" },
