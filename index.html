@@ -400,7 +400,7 @@ dialog::backdrop{background:rgba(14,17,22,.78);backdrop-filter:blur(3px)}
 @media(max-width:520px){.bento{grid-template-columns:1fr}.bento .b2{grid-column:auto}.bento .tall{grid-row:auto}}
 
 /* TESTIMONIALS */
-.tst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.tst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
 .tst blockquote{margin:0;background:var(--white);border:1px solid var(--line);padding:clamp(24px,3vw,36px);border-radius:var(--r);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .tst blockquote p{margin:0;font:500 clamp(17px,1.6vw,19px)/1.6 var(--serif);color:var(--ink)}
 .tst blockquote{justify-content:flex-start}
@@ -710,7 +710,7 @@ dialog{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:to
  <div class="wrap">
   <div class="sec-head rv">
    <div><p class="lbl">In their words</p><h2 id="ts-h">What people say after working with me.</h2></div>
-   <p class="lead">From the people I've worked alongside in marketing and loan processing.</p>
+   <p class="lead">From the people I've worked alongside in marketing, loan processing and operations.</p>
   </div>
   <div class="tst rv" id="tst"></div>
  </div>
@@ -1010,7 +1010,8 @@ const INDUSTRIES = [
 
 const TESTIMONIALS = [
   { quote:"Allan is a talented Marketing Manager with a strong mix of creativity and strategy. He consistently develops engaging campaigns, stays on top of industry trends, and ensures marketing efforts support business objectives. His leadership, communication, and attention to detail contribute greatly to the success of the team.", name:"Caroline Remorosa", role:"Client Account Manager", company:"" },
-  { quote:"Allan is reliable, hardworking, and always willing to help. He brings a positive attitude to the team, communicates well, and consistently delivers quality work. His professionalism and dedication make him a pleasure to work with.", name:"Christian Joe Casas", role:"Senior Loan Processor", company:"" }
+  { quote:"Allan is reliable, hardworking, and always willing to help. He brings a positive attitude to the team, communicates well, and consistently delivers quality work. His professionalism and dedication make him a pleasure to work with.", name:"Christian Joe Casas", role:"Senior Loan Processor", company:"" },
+  { quote:"I've had a good experience working with Allan. He's professional, approachable, and easy to coordinate with. I appreciate his dedication, attention to detail, and willingness to understand the requirements to ensure everything is handled properly. He's also responsive and takes ownership of his work, which makes the overall experience smooth and hassle-free. I would definitely recommend Allan to anyone looking for someone reliable, committed, and passionate about what he does. Keep up the great work, Allan!", name:"Patrick deOcampo", role:"Customer Experience Manager Lead", company:"Emapta Global" },
   // Add more: { quote:"...", name:"...", role:"...", company:"..." }
 ];
 
