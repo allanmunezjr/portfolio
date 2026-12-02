@@ -489,6 +489,7 @@ dialog{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:to
  .svc-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
  .svc-tabs button{border-right:1px solid var(--line-d);border-bottom:1px solid var(--line-d);padding:12px 14px;min-height:56px;font-size:14px;line-height:1.3;white-space:normal}
  .svc-tabs button:nth-child(2n){border-right:0}
+ .svc-tabs button:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
  .svc-tabs button i{display:none}
  .lbl{letter-spacing:.06em}
  .mx{padding:10px 12px}
@@ -583,8 +584,8 @@ dialog{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:to
 <section class="band ink" id="services" aria-labelledby="svc-h">
  <div class="wrap">
   <div class="sec-head rv">
-   <div><p class="lbl">What I do</p><h2 id="svc-h">Six functions, <em class="f">one</em> person.</h2></div>
-   <p class="lead">Pick a function to see what I take off your plate and the tools I do it with.</p>
+   <div><p class="lbl">What I do</p><h2 id="svc-h">Five functions, <em class="f">one</em> person.</h2></div>
+   <p class="lead">Marketing first, with an operations background that keeps it running on time. Pick a function to see what I take off your plate.</p>
   </div>
   <div class="svc rv">
    <div class="svc-tabs" role="tablist" id="svcTabs" aria-label="Services"></div>
@@ -794,8 +795,8 @@ const TICKER = ["Social media strategy","Content production","Video editing","Em
 
 const HIGHLIGHTS = [
   { type:"k", num:"7+", unit:"yrs", text:"Across marketing, financial services, healthcare operations and BPO." },
-  { type:"k", num:"16–20", unit:"/mo", text:"Social posts planned and published for an Australian mortgage firm." },
-  { type:"k", num:"2,576", unit:"", text:"Contacts reached through B2B and B2C email campaigns I ran solo." },
+  { type:"k", num:"+37%", unit:"", text:"Instagram followers across the four creator accounts I work on, in seven weeks (2,361 to 3,243)." },
+  { type:"k", num:"314", unit:"leads", text:"From a Meta refinance lead-ad campaign I edited the videos for (Jul–Nov 2026)." },
   { type:"k", num:"114K+", unit:"views", text:`Across 28 short-form posts I edited, on TikTok, Facebook and Instagram in ${SITE.reportPeriod}.` },
   { type:"q", icon:"film", title:"Creative content production", text:"Short-form video, graphics and email built in-house, from first cut to final export." },
   { type:"q", icon:"layers", title:"Marketing operations", text:"Calendars, pipelines, tracking and reporting that keep content moving on schedule." },
@@ -825,17 +826,13 @@ const SERVICES = [
     items:["Short-form video editing","Reels, TikTok, YouTube Shorts","Video repurposing","Captions and text overlays","Hook development","Creative editing and formatting"],
     tools:["Adobe Premiere Pro","CapCut","Canva"], img:"assets/posters/organic-7.jpg", pos:"center" },
   { id:"mo", name:"Marketing Operations", tag:"The machine behind it",
-    intro:"The systems that keep content shipping: pipelines, trackers, CRM hygiene and reporting someone can act on.",
+    intro:"The systems that keep content shipping: pipelines, trackers, CRM hygiene and reporting someone can act on. Backed by six years in operations, from leading a 26-person healthcare team to screening mortgage files for compliance.",
     items:["Workflow management","Content pipeline management","Campaign tracking","Marketing coordination","CRM management","Analytics, reporting and process documentation"],
     tools:["GoHighLevel","Metricool"], img:"assets/analytics/instagram.png", pos:"left top" },
-  { id:"va", name:"Virtual Assistance & Business Support", tag:"Operational glue",
-    intro:"Document management, CRM and data entry, live chat and cross-team coordination. Six years of support and operations roles behind it.",
-    items:["Administrative support","Client communication","Back-end operations","Data management","Documentation","Calendar, task and team coordination"],
-    tools:["CRM platforms","Live chat","DMS","Google Workspace"], img:"assets/posters/organic-14.jpg", pos:"center" },
-  { id:"fs", name:"Financial Services & Loan Support", tag:"Audit-ready files",
-    intro:"Mortgage loan processing for an Australian brokerage: screening confidential files for compliance, client outreach and documentation before broker handoff.",
-    items:["Loan processing support","Broker back-end support","Client documentation","Application processing","Compliance screening","Workflow coordination"],
-    tools:["Mercury Nexus","Salestrekker","MYOB"], img:"assets/email/smsf-loans-1.jpg", pos:"top" }
+  { id:"gd", name:"Graphic Design", tag:"Statics that stop the scroll",
+    intro:"Social graphics and carousels built in Canva: one clear number or message per slide, a consistent template, and nothing a compliance team would flag.",
+    items:["Instagram carousels","Social statics and quote cards","Deal and results graphics","Email design","Brand-consistent templates","Ad creative support"],
+    tools:["Canva"], img:"assets/graphics/week-review-1.jpg", pos:"center" }
 ];
 
 const CATEGORIES = ["All Projects","Graphic Design","Video Editing","Social Media","Marketing","Creative","Operations"];
@@ -979,6 +976,7 @@ const EXPERIENCE = [
     "Schedule and publish across Instagram, Facebook, TikTok, LinkedIn and Threads, and manage comments and DMs.",
     "Edit and repurpose short-form video for four finance and property creators, delivering against an 11-video weekly pipeline for the lead account.",
     "Across the four accounts I edit for, Instagram followers rose 37% in seven weeks (2,361 to 3,243, Sep–Nov 2026).",
+    "Edited the Meta lead-ad videos for a refinance campaign that generated 314 leads (Jul–Nov 2026).",
     "Track every post for the lead account and run the weekly review that sorts each video into promote, watch or cut."]},
   { when:"Sep 2025 – Jun 2026", ind:"Financial services", role:"Marketing Manager / Mortgage Loan Processor", co:"Babo Finance · Preston, VIC, Australia (Remote)", pts:[
     "Planned and published 16–20 posts a month across social platforms, owning the calendar from ideation to scheduling.",
@@ -1046,7 +1044,7 @@ $('#ticker').innerHTML = tk + tk;
 $('#highlights').innerHTML = HIGHLIGHTS.map(h => h.type==='k'
   ? `<div class="k"><div class="num">${esc(h.num)}<small> ${esc(h.unit)}</small></div><p>${esc(h.text)}</p></div>`
   : `<div class="q">${icon(h.icon)}<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')
-  + `<div class="src">Role figures from my positions at Babo Finance and Emapta Global. View count summed from ${esc(SITE.reportPeriod)} platform reports, shown in full further down.</div>`;
+  + `<div class="src">Follower and lead figures from my freelance accounts, Sep–Nov 2026. View count summed from ${esc(SITE.reportPeriod)} platform reports, shown in full further down.</div>`;
 
 /* About */
 $('#facts').innerHTML = FACTS.map(([a,b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('');
