@@ -1209,7 +1209,7 @@ $('#xp').innerHTML = EXPERIENCE.map((x,i) => `<div class="xp-item rv"><div class
 const tst = $('#tst');
 const realT = TESTIMONIALS.filter(t => t.quote && t.name);
 if (!realT.length) $('#testimonials').hidden = true;
-tst.innerHTML = realT.map(t => `<blockquote><p>${esc(t.quote)}</p><footer><span class="av">${esc(initials(t.name))}</span><span><b>${esc(t.name)}</b><span>${esc([t.role,t.company].filter(Boolean).join(', '))}</span></span></footer></blockquote>`).join('');
+tst.innerHTML = realT.map(t => `<blockquote><p>${esc(t.quote)}</p><footer><span class="av">${esc(initials(t.name))}</span><span><b>${esc(t.name)}</b><span>${esc(t.role)}${t.company ? '<br>' + esc(t.company) : ''}</span></span></footer></blockquote>`).join('');
 /* Resume */
 const mailto = (subj, body='') => `mailto:${SITE.email}?subject=${encodeURIComponent(subj)}${body?'&body='+encodeURIComponent(body):''}`;
 const vr = $('#viewResume');
